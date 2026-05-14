@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>CV Professionnel Responsive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#e5e7eb;
+    padding:15px;
+    overflow-x:hidden;
+}
+
+/* =========================
+CONTAINER
+========================= */
+
+.container{
+    width:100%;
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    align-items:flex-start;
+    flex-wrap:wrap;
+}
+
+/* =========================
+EDITOR
+========================= */
+
+.editor{
+    width:360px;
+    max-width:100%;
+    background:#ffffff;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    position:sticky;
+    top:15px;
+}
+
+.editor h2{
+    color:#2563eb;
+    margin-bottom:20px;
+    font-size:24px;
+}
+
+.input-group{
+    margin-bottom:16px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+    font-weight:600;
+    color:#111827;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:12px;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.input-group textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:#2563eb;
+    color:#ffffff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1747b8;
+}
+
+/* =========================
+CV
+========================= */
+
+.cv-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+.cv-container{
+    width:794px;
+    min-height:1123px;
+    background:#ffffff;
+    display:flex;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* =========================
+LEFT
+========================= */
+
+.left{
+    width:32%;
+    background:#eff6ff;
+    padding:28px 22px;
+    word-break:break-word;
+}
+
+/* =========================
+RIGHT
+========================= */
+
+.right{
+    width:68%;
+    padding:28px;
+    word-break:break-word;
+}
+
+.name{
+    font-size:30px;
+    font-weight:700;
+    line-height:1.2;
+    color:#111827;
+}
+
+.job{
+    margin-top:8px;
+    font-size:15px;
+    font-weight:600;
+    color:#2563eb;
+    line-height:1.6;
+}
+
+.section{
+    margin-top:24px;
+}
+
+.section-title{
+    background:#2563eb;
+    color:white;
+    padding:10px 14px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.info-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:16px;
+    font-size:14px;
+    color:#111827;
+    line-height:1.5;
+}
+
+.info-item i{
+    color:#2563eb;
+    width:18px;
+    margin-top:3px;
+}
+
+.skills li,
+.langues li,
+.qualites li{
+    list-style:none;
+    display:flex;
+    gap:10px;
+    margin-bottom:12px;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.skills li i,
+.langues li i,
+.qualites li i{
+    color:#2563eb;
+    margin-top:4px;
+}
+
+.profile-text{
+    font-size:14px;
+    line-height:1.8;
+    color:#374151;
+}
+
+.experience{
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid #e5e7eb;
+    break-inside:avoid;
+    page-break-inside:avoid;
+}
+
+.exp-title{
+    font-size:15px;
+    font-weight:700;
+    color:#111827;
+    line-height:1.5;
+}
+
+.exp-date{
+    margin-top:5px;
+    margin-bottom:10px;
+    font-size:13px;
+    font-weight:600;
+    color:#2563eb;
+}
+
+.exp-list{
+    margin-left:18px;
+}
+
+.exp-list li{
+    margin-bottom:6px;
+    line-height:1.6;
+    font-size:13px;
+    color:#374151;
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:1100px){
+
+    .container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .editor{
+        width:100%;
+        position:relative;
+        top:0;
+    }
+
+    .cv-wrapper{
+        width:100%;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+    }
+}
+
+@media(max-width:850px){
+
+    body{
+        padding:10px;
+    }
+
+    .cv-container{
+        width:100%;
+        min-height:auto;
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .name{
+        font-size:28px;
+    }
+
+    .job{
+        font-size:14px;
+    }
+}
+
+/* =========================
+PDF
+========================= */
+
+@media print{
+
+    body{
+        background:#ffffff;
+        padding:0;
+    }
+
+    .editor{
+        display:none;
+    }
+
+    .cv-container{
+        width:100%;
+        border-radius:0;
+        box-shadow:none;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+    EDITEUR
+    ========================== -->
+
+    <div class="editor">
+
+        <h2>
+            <i class="fa-solid fa-pen-to-square"></i>
+            Modifier le CV
+        </h2>
+
+        <div class="input-group">
+            <label>Nom</label>
+            <input type="text" id="nameInput">
+        </div>
+
+        <div class="input-group">
+            <label>Métier</label>
+            <input type="text" id="jobInput">
+        </div>
+
+        <div class="input-group">
+            <label>Téléphone</label>
+            <input type="text" id="phoneInput">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="text" id="emailInput">
+        </div>
+
+        <div class="input-group">
+            <label>Adresse</label>
+            <input type="text" id="addressInput">
+        </div>
+
+        <div class="input-group">
+            <label>Profil Professionnel</label>
+            <textarea id="profileInput"></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Expériences Professionnelles</label>
+            <textarea id="experienceInput"></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Formations</label>
+            <textarea id="formationInput"></textarea>
+        </div>
+
+        <button onclick="downloadPDF()">
+            <i class="fa-solid fa-download"></i>
+            Télécharger en PDF
+        </button>
+
+    </div>
+
+    <!-- =========================
+    CV
+    ========================== -->
+
+    <div class="cv-wrapper">
+
+        <div class="cv-container" id="cv">
+
+            <!-- LEFT -->
+
+            <div class="left">
+
+                <div class="name" id="cvName"></div>
+
+                <div class="job" id="cvJob"></div>
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Données Personnelles
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span id="cvPhone"></span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span id="cvEmail"></span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="cvAddress"></span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Permis Catégorie A1</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Homme</span>
+                    </div>
+
+                </div>
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Compétences
+                    </div>
+
+                    <ul class="skills">
+                        <li><i class="fa-solid fa-check"></i> Banque & Finance</li>
+                        <li><i class="fa-solid fa-check"></i> Gestion de caisse</li>
+                        <li><i class="fa-solid fa-check"></i> Logistique</li>
+                        <li><i class="fa-solid fa-check"></i> Suivi administratif</li>
+                        <li><i class="fa-solid fa-check"></i> Service client</li>
+                        <li><i class="fa-solid fa-check"></i> Travail en équipe</li>
+                    </ul>
+
+                </div>
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Langues
+                    </div>
+
+                    <ul class="langues">
+                        <li><i class="fa-solid fa-language"></i> Français : Courant</li>
+                        <li><i class="fa-solid fa-language"></i> Anglais : Notions</li>
+                    </ul>
+
+                </div>
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Qualités
+                    </div>
+
+                    <ul class="qualites">
+                        <li><i class="fa-solid fa-star"></i> Sérieux</li>
+                        <li><i class="fa-solid fa-star"></i> Dynamique</li>
+                        <li><i class="fa-solid fa-star"></i> Organisé</li>
+                        <li><i class="fa-solid fa-star"></i> Responsable</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="right">
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Profil Professionnel
+                    </div>
+
+                    <div class="profile-text" id="cvProfile"></div>
+
+                </div>
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Expériences Professionnelles
+                    </div>
+
+                    <div id="experienceContainer"></div>
+
+                </div>
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Formations
+                    </div>
+
+                    <div id="formationContainer"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+DEFAULT DATA
+========================= */
+
+const defaultData = {
+
+    name:"LANDING SAGNA",
+
+    job:"Banque • Finance • Assurance • Logistique",
+
+    phone:"77 608 99 30",
+
+    email:"saland82@gmail.com",
+
+    address:"Dakar, Sénégal",
+
+    profile:"Professionnel expérimenté dans les domaines bancaire, financier et logistique avec une forte capacité d’adaptation et un excellent sens de l’organisation.",
+
+    experience:`🏦 Caissier – ECOBANK, Dakar
+Nov. 2021 – Fin de contrat 28 Fév 2026
+• Gestion des opérations de caisse
+• Formation des nouveaux caissiers
+• Respect des procédures bancaires
+• Développement d’outils financiers
+
+📊 Assistant Gestion de Paie – Cabinet D.GLOBAL
+Janv. 2018 – Déc. 2020
+• Gestion des paies
+• Suivi administratif des employés
+• Collaboration avec les RH
+
+🚚 Logisticien – COGECA, Thiès
+Janv. 2013 – Mars 2019
+• Gestion des stocks et livraisons
+• Coordination logistique
+• Optimisation du transport`,
+
+    formation:`🎓 Master 1 Banque Finance Assurance – UGB
+2010 – 2011
+
+🎓 Licence Banque Finance Assurance – UGB
+2009 – 2010
+
+🎓 DEUG Sciences Économiques – UCAD Dakar
+2004 – 2005`
+};
+
+/* =========================
+ELEMENTS
+========================= */
+
+const nameInput = document.getElementById('nameInput');
+const jobInput = document.getElementById('jobInput');
+const phoneInput = document.getElementById('phoneInput');
+const emailInput = document.getElementById('emailInput');
+const addressInput = document.getElementById('addressInput');
+const profileInput = document.getElementById('profileInput');
+const experienceInput = document.getElementById('experienceInput');
+const formationInput = document.getElementById('formationInput');
+
+/* =========================
+LOAD DATA
+========================= */
+
+function loadData(){
+
+    const savedData = JSON.parse(localStorage.getItem('cvData'));
+
+    const data = savedData || defaultData;
+
+    nameInput.value = data.name;
+    jobInput.value = data.job;
+    phoneInput.value = data.phone;
+    emailInput.value = data.email;
+    addressInput.value = data.address;
+    profileInput.value = data.profile;
+    experienceInput.value = data.experience;
+    formationInput.value = data.formation;
+
+    updateCV();
+}
+
+/* =========================
+SAVE DATA
+========================= */
+
+function saveData(){
+
+    const data = {
+
+        name:nameInput.value,
+        job:jobInput.value,
+        phone:phoneInput.value,
+        email:emailInput.value,
+        address:addressInput.value,
+        profile:profileInput.value,
+        experience:experienceInput.value,
+        formation:formationInput.value
+    };
+
+    localStorage.setItem('cvData', JSON.stringify(data));
+}
+
+/* =========================
+UPDATE CV
+========================= */
+
+function updateCV(){
+
+    document.getElementById('cvName').innerText = nameInput.value;
+    document.getElementById('cvJob').innerText = jobInput.value;
+    document.getElementById('cvPhone').innerText = phoneInput.value;
+    document.getElementById('cvEmail').innerText = emailInput.value;
+    document.getElementById('cvAddress').innerText = addressInput.value;
+    document.getElementById('cvProfile').innerText = profileInput.value;
+
+    renderExperiences();
+    renderFormations();
+
+    saveData();
+}
+
+/* =========================
+RENDER EXPERIENCES
+========================= */
+
+function renderExperiences(){
+
+    const container = document.getElementById('experienceContainer');
+
+    container.innerHTML = '';
+
+    const blocks = experienceInput.value.trim().split(/\n\s*\n/);
+
+    blocks.forEach(block => {
+
+        const lines = block
+            .split('\n')
+            .map(line => line.trim())
+            .filter(line => line !== '');
+
+        if(lines.length >= 2){
+
+            let html = `
+                <div class="experience">
+
+                    <div class="exp-title">
+                        ${lines[0]}
+                    </div>
+
+                    <div class="exp-date">
+                        ${lines[1]}
+                    </div>
+
+                    <ul class="exp-list">
+            `;
+
+            for(let i=2; i<lines.length; i++){
+
+                const clean = lines[i].replace(/^•\s*/,'');
+
+                html += `<li>${clean}</li>`;
+            }
+
+            html += `
+                    </ul>
+
+                </div>
+            `;
+
+            container.innerHTML += html;
+        }
+
+    });
+}
+
+/* =========================
+RENDER FORMATIONS
+========================= */
+
+function renderFormations(){
+
+    const container = document.getElementById('formationContainer');
+
+    container.innerHTML = '';
+
+    const blocks = formationInput.value.trim().split(/\n\s*\n/);
+
+    blocks.forEach(block => {
+
+        const lines = block
+            .split('\n')
+            .map(line => line.trim())
+            .filter(line => line !== '');
+
+        if(lines.length >= 2){
+
+            container.innerHTML += `
+
+                <div class="experience">
+
+                    <div class="exp-title">
+                        ${lines[0]}
+                    </div>
+
+                    <div class="exp-date">
+                        ${lines[1]}
+                    </div>
+
+                </div>
+            `;
+        }
+
+    });
+}
+
+/* =========================
+EVENTS
+========================= */
+
+[
+    nameInput,
+    jobInput,
+    phoneInput,
+    emailInput,
+    addressInput,
+    profileInput,
+    experienceInput,
+    formationInput
+].forEach(input => {
+
+    input.addEventListener('input', updateCV);
+});
+
+/* =========================
+DOWNLOAD PDF FIX GITHUB
+========================= */
+
+async function downloadPDF(){
+
+    const element = document.getElementById('cv');
+
+    await document.fonts.ready;
+
+    const clone = element.cloneNode(true);
+
+    clone.style.width = "794px";
+    clone.style.minHeight = "1123px";
+    clone.style.background = "#ffffff";
+    clone.style.position = "fixed";
+    clone.style.left = "-99999px";
+    clone.style.top = "0";
+    clone.style.zIndex = "-1";
+
+    document.body.appendChild(clone);
+
+    const options = {
+
+        margin:0,
+
+        filename:'CV_Landing_Sagna.pdf',
+
+        image:{
+            type:'jpeg',
+            quality:1
+        },
+
+        html2canvas:{
+            scale:2,
+            useCORS:true,
+            allowTaint:true,
+            backgroundColor:"#ffffff",
+            logging:false,
+            scrollX:0,
+            scrollY:0,
+            windowWidth:794
+        },
+
+        jsPDF:{
+            unit:'mm',
+            format:'a4',
+            orientation:'portrait'
+        },
+
+        pagebreak:{
+            mode:['css','legacy']
+        }
+    };
+
+    try{
+
+        await html2pdf()
+            .set(options)
+            .from(clone)
+            .save();
+
+    }catch(error){
+
+        console.error("Erreur PDF :", error);
+
+        alert("Erreur lors du téléchargement du PDF");
+
+    }finally{
+
+        document.body.removeChild(clone);
+    }
+}
+
+/* =========================
+START
+========================= */
+
+loadData();
+
+</script>
+
+</body>
+</html>
